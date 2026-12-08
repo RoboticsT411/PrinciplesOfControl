@@ -68,7 +68,7 @@ function update() {
   const wn = Math.sqrt(A * kp), z = (B + A * kd) / (2 * wn);
   const os = z < 1 ? 100 * Math.exp(-Math.PI * z / Math.sqrt(1 - z * z)) : 0;
   const kdc = (2 * wn - B) / A;
-  const demand = kp * (60 * Math.PI / 180);
+  const demand = kp * (90 * Math.PI / 180);
   $('oWn').textContent = wn.toFixed(1);
   $('oZ').textContent = z.toFixed(3);
   $('oOs').textContent = (z < 1 ? os.toFixed(1) + ' %' : '0 %');
@@ -83,10 +83,10 @@ function update() {
   // derivative on measurement: no numerator zero
   const T = 1.2, N = 2000, y = sim(0, A * kp, B + A * kd, A * kp, T, N);
   const deg = new Float64Array(N + 1);
-  for (let i = 0; i <= N; i++) deg[i] = -30 + 60 * y[i];
+  for (let i = 0; i <= N; i++) deg[i] = -45 + 90 * y[i];
   let mx = -1e9; for (const v of y) if (isFinite(v) && v > mx) mx = v;
-  plot($('calcCanvas'), deg, T, { ref: 30, refLabel: 'setpoint +30°', colour: css('--signal'),
-                                  lo: -40, hi: Math.max(70, -30 + 60 * mx * 1.05) });
+  plot($('calcCanvas'), deg, T, { ref: 45, refLabel: 'setpoint +45°', colour: css('--signal'),
+                                  lo: -58, hi: Math.max(100, -45 + 90 * mx * 1.05) });
 }
 
 function link(numId, rangeId, scale) {

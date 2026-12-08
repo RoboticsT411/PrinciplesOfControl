@@ -47,13 +47,13 @@
       <div class="ro"><span style="text-transform:none">&zeta; damping ratio</span><b id="oZ">&ndash;</b></div>
       <div class="ro"><span>Overshoot</span><b id="oOs">&ndash;</b></div>
       <div class="ro"><span>Kd for &zeta;=1</span><b id="oKdc">&ndash;</b></div>
-      <div class="ro"><span>Peak demand, 60&deg; step</span><b id="oV">&ndash;</b></div>
+      <div class="ro"><span>Peak demand, 90&deg; step</span><b id="oV">&ndash;</b></div>
     </div>
     <div id="verdict"></div>
     <canvas id="calcCanvas" width="1000" height="460"></canvas>
     <p class="note" style="margin-top:10px">The trace is the closed loop
        <span style="font-family:var(--mono)">307&middot;Kp / (s&sup2; + (13.0 + 307&middot;Kd)&middot;s + 307&middot;Kp)</span>,
-       stepped from &minus;30&deg; to +30&deg;. The controller takes its derivative from the measured angle
+       stepped from &minus;45&deg; to +45&deg;. The controller takes its derivative from the measured angle
        rather than from the error, so the loop carries no numerator zero and the overshoot you measure
        should track the &zeta; prediction closely rather than exceeding it.</p>
   </div>
