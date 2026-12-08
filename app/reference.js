@@ -95,31 +95,8 @@ function link(numId, rangeId, scale) {
   r.addEventListener('input', () => { n.value = (r.value / scale).toFixed(scale === 1000 ? 3 : 2); update(); });
 }
 
-const ROWS = [
-  { h: 'Part 2 Stage A — proportional only' },
-  { kp: 0.5, kd: 0 }, { kp: 1.0, kd: 0 }, { kp: 2.0, kd: 0 }, { kp: 4.0, kd: 0 },
-  { h: 'Part 2 Stage B — Kp fixed at 2.0, derivative added' },
-  { kp: 2.0, kd: 0.02 }, { kp: 2.0, kd: 0.06 }, { kp: 2.0, kd: 0.12 }, { kp: 2.0, kd: 0.25 },
-  { h: 'Part 3 — integral action added to the best Part 2 set' },
-  { kp: 2.0, kd: 0.12 },
-];
-
 export function initReference() {
   link('kp', 'kpR', 100); link('kd', 'kdR', 1000);
-  const tb = document.querySelector('#gaintable tbody');
-  ROWS.forEach((r) => {
-    const tr = document.createElement('tr');
-    if (r.h) { tr.className = 'stagehead'; tr.innerHTML = `<td colspan="6">${r.h}</td>`; tb.appendChild(tr); return; }
-    const wn = Math.sqrt(A * r.kp), z = (B + A * r.kd) / (2 * wn);
-    const os = z < 1 ? 100 * Math.exp(-Math.PI * z / Math.sqrt(1 - z * z)) : 0;
-    const [name] = classify(z);
-    const col = z < 0.9 ? 'var(--amber)' : 'var(--signal)';
-    tr.innerHTML = `<td class="n">${r.kp.toFixed(1)}</td><td class="n">${r.kd.toFixed(2)}</td>
-      <td class="n">${wn.toFixed(1)}</td><td class="n">${z.toFixed(3)}</td>
-      <td class="n">${z < 1 ? os.toFixed(1) + ' %' : '0 %'}</td>
-      <td class="pill" style="color:${col}">${name}</td>`;
-    tb.appendChild(tr);
-  });
   update();
   let rt;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(update, 150); });

@@ -14,7 +14,7 @@ machines; this page is only the arithmetic that goes with it.
 ```
 index.html          the page
 app/styles.css      design tokens and layout
-app/reference.js    calculator, step-response plot, gain table
+app/reference.js    calculator and step-response plot
 .nojekyll           stops GitHub Pages running this through Jekyll
 ```
 
@@ -50,6 +50,10 @@ and measured overshoot tracks the zeta prediction rather than exceeding it.
 Predicted overshoot is `100 * exp(-pi*zeta / sqrt(1 - zeta^2))`, valid only
 below zeta = 1. The peak demand figure is `Kp` times a 60 degree step in
 radians, flagged red once it passes the amplifier's 8 V limit.
+
+The page deliberately carries no table of worked gain pairs. Filling in the
+predicted damping ratio for each row of the Part 2 table is the student's job;
+the calculator does one pair at a time, which is the point.
 
 ## Publishing
 
