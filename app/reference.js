@@ -119,7 +119,7 @@ function link(numId, rangeId, scale) {
   r.addEventListener('input', () => { n.value = (r.value / scale).toFixed(scale === 1000 ? 3 : 2); update(); });
 }
 
-export function initReference() {
+function initReference() {
   link('kp', 'kpR', 100); link('kd', 'kdR', 1000);
   update();
   let rt;
@@ -127,4 +127,8 @@ export function initReference() {
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', update);
 }
 
-export { update as redrawReference };
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initReference);
+} else {
+  initReference();
+}

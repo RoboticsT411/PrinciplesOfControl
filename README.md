@@ -18,8 +18,11 @@ app/reference.js    calculator, live worked substitution, step-response plot
 .nojekyll           stops GitHub Pages running this through Jekyll
 ```
 
-No build step, no dependencies, no install. Open `index.html` directly, or
-serve the folder.
+No build step, no dependencies, no install. `app/reference.js` is a classic
+script rather than an ES module specifically so that opening `index.html`
+straight off disk works — a module would be blocked by CORS under `file://`
+and the page would render with every computed field empty and no error
+visible. Do not convert it back.
 
 ## The model
 
