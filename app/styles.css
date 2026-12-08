@@ -57,3 +57,16 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:13px;color
 .grow input{padding:5px 7px;font-size:12.5px}
 .gainsum{margin-top:9px;font-size:12px;color:var(--iDim)}
 .gainsum b{color:var(--iSp);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* live worked substitution of the Section 4.3.1 relationships */
+.working{margin-top:20px;padding:16px 18px;background:var(--paper);border:1px solid var(--rule);
+         border-radius:3px;font-family:var(--mono);font-size:14.5px;overflow-x:auto}
+.wrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;
+      padding:3px 0;white-space:nowrap}
+.wsym{color:var(--navy);font-weight:600}
+.wexpr{font-variant-numeric:tabular-nums}
+.wnote{font-family:var(--sans);font-size:12px;color:var(--muted);text-align:right}
+.wres .wexpr{font-weight:600;color:var(--navy)}
+.wres{border-top:1px solid var(--rule);margin-top:3px;padding-top:6px}
+.wrow + .wrow .wsym:not(:empty){margin-top:10px}
+@media (max-width:620px){.working{font-size:12.5px}.wnote{display:none}}

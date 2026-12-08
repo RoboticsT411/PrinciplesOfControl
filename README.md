@@ -14,7 +14,7 @@ machines; this page is only the arithmetic that goes with it.
 ```
 index.html          the page
 app/styles.css      design tokens and layout
-app/reference.js    calculator and step-response plot
+app/reference.js    calculator, live worked substitution, step-response plot
 .nojekyll           stops GitHub Pages running this through Jekyll
 ```
 
@@ -47,6 +47,9 @@ Kd_crit = (2 * sqrt(307 * Kp) - 13.0) / 307
 ```
 
 and measured overshoot tracks the zeta prediction rather than exceeding it.
+The page shows both relationships worked through line by line with the gains
+the student has entered, and names Section 4.3.1 of the laboratory sheet as
+where they come from.
 Predicted overshoot is `100 * exp(-pi*zeta / sqrt(1 - zeta^2))`, valid only
 below zeta = 1. The peak demand figure is `Kp` times a 60 degree step in
 radians, flagged red once it passes the amplifier's 8 V limit.

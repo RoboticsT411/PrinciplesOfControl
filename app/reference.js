@@ -55,6 +55,29 @@ function plot(cv, y, T, opts) {
   g.stroke();
 }
 
+
+/* The two relationships of Section 4.3.1, worked through with the gains the
+   student has typed. Showing the substitution is the point: a static formula
+   with the answer somewhere else teaches nothing. */
+function working(kp, kd, wn, z) {
+  const n = (v, d) => v.toFixed(d);
+  const rows = [
+    ['\u03c9n', '= \u221a( 307 \u00b7 Kp )', 'the formula'],
+    ['', '= \u221a( 307 \u00d7 ' + n(kp, 2) + ' )', 'your Kp'],
+    ['', '= \u221a' + n(307 * kp, 1), ''],
+    ['', '= ' + n(wn, 2) + '  rad/s', '', true],
+    ['\u03b6', '= ( 13.0 + 307 \u00b7 Kd ) / ( 2 \u00b7 \u03c9n )', 'the formula'],
+    ['', '= ( 13.0 + 307 \u00d7 ' + n(kd, 3) + ' ) / ( 2 \u00d7 ' + n(wn, 2) + ' )', 'your Kd'],
+    ['', '= ' + n(13.0 + 307 * kd, 2) + ' / ' + n(2 * wn, 2), ''],
+    ['', '= ' + n(z, 3), '', true],
+  ];
+  return rows.map(([sym, expr, note, strong]) =>
+    `<div class="wrow${strong ? ' wres' : ''}">`
+    + `<span class="wsym">${sym}</span>`
+    + `<span class="wexpr">${expr}</span>`
+    + `<span class="wnote">${note}</span></div>`).join('');
+}
+
 function classify(z) {
   if (z < 0.05) return ['Undamped', 'The response rings without decaying — unstable, but bounded.'];
   if (z < 0.9) return ['Under-damped', 'Overshoots, then the oscillation decays.'];
@@ -69,6 +92,7 @@ function update() {
   const os = z < 1 ? 100 * Math.exp(-Math.PI * z / Math.sqrt(1 - z * z)) : 0;
   const kdc = (2 * wn - B) / A;
   const demand = kp * (90 * Math.PI / 180);
+  $('working').innerHTML = working(kp, kd, wn, z);
   $('oWn').textContent = wn.toFixed(1);
   $('oZ').textContent = z.toFixed(3);
   $('oOs').textContent = (z < 1 ? os.toFixed(1) + ' %' : '0 %');

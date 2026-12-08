@@ -27,8 +27,6 @@
   <p class="lede">Enter the gains you are about to set and read back what the response should look like
      before you run it. The plant constants come from Table&nbsp;2.2 of the Qube-Servo&nbsp;3 user manual,
      page&nbsp;10, worked through in Section&nbsp;4.3 of the laboratory sheet.</p>
-  <p class="formula">&zeta; = ( 13.0 + 307 &middot; Kd ) / ( 2 &middot; &radic;( 307 &middot; Kp ) )&nbsp;&nbsp;&nbsp;&nbsp;&omega;n = &radic;( 307 &middot; Kp )</p>
-
   <div class="calc">
     <div class="calcrow">
       <div class="field">
@@ -42,6 +40,10 @@
         <input id="kdR" type="range" min="0" max="1000" step="5" value="0">
       </div>
     </div>
+    <div class="working" id="working" aria-live="polite"></div>
+    <p class="note" style="margin:10px 0 0">These are the two relationships in
+       <strong>Section&nbsp;4.3.1</strong> of the laboratory sheet, with your gains substituted.</p>
+
     <div class="readout">
       <div class="ro"><span>&omega;n rad/s</span><b id="oWn">&ndash;</b></div>
       <div class="ro"><span style="text-transform:none">&zeta; damping ratio</span><b id="oZ">&ndash;</b></div>
