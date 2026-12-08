@@ -1,0 +1,70 @@
+/* Principles of Control — Qube-Servo 3 companion
+   Lab-instrument plain: paper ground for the page chrome, dark panel for the
+   instrument itself, so the browser GUI reads like the desktop application. */
+:root{
+  --paper:#F7F5F1; --card:#FFFFFF; --ink:#16181C; --muted:#5D6470;
+  --rule:#D9D4CB; --navy:#1B3A5C; --signal:#2F7FD1; --amber:#C87A14; --red:#B3372C;
+  --green:#2E8B57; --grid:#E6E2DA;
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#13151A; --card:#1B1E25; --ink:#E8E6E1; --muted:#9AA2B0;
+  --rule:#2E333D; --navy:#8FB4DC; --signal:#5AA7F0; --amber:#E0A040; --red:#E2685C;
+  --green:#5BBE88; --grid:#272C35; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+     font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0}
+a{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ── header and tabs ─────────────────────────────────────────────────────── */
+header.top{border-bottom:2px solid var(--navy);padding:34px 0 22px;margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+         color:var(--muted);margin:0 0 8px}
+header.top h1{font-size:clamp(28px,4.4vw,42px);font-weight:700;line-height:1.08;letter-spacing:-.015em}
+header.top p.sub{margin:12px 0 0;max-width:64ch;color:var(--muted);font-size:17px}
+.byline{margin:16px 0 0;font-size:13px;color:var(--muted);font-family:var(--mono)}
+h2.sec{font-size:24px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+p.lede{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.note{font-size:13.5px;color:var(--muted);margin:0}
+
+.calc{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:20px}
+.calcrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;align-items:start}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field .hint{font-weight:400;color:var(--muted)}
+.field input[type=range]{width:100%;accent-color:var(--navy)}
+.field input[type=number]{width:100%;font-family:var(--mono);font-size:16px;padding:7px 9px;
+   border:1px solid var(--rule);border-radius:3px;background:var(--paper);color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:18px}
+.ro{background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:10px 11px}
+.ro span{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.ro b{font-family:var(--mono);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
+#verdict{margin-top:16px;padding:12px 14px;border-left:3px solid var(--signal);background:var(--paper);font-size:14.5px}
+#calcCanvas{width:100%;height:230px;display:block;border:1px solid var(--rule);border-radius:3px;
+            background:var(--card);margin-top:16px}
+.formula{font-family:var(--mono);font-size:14px;background:var(--paper);border:1px solid var(--rule);
+         border-radius:3px;padding:10px 12px;overflow-x:auto;white-space:nowrap;margin:0 0 20px}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{background:var(--paper);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+   color:var(--muted);font-weight:600}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+tr.stagehead td{background:var(--paper);font-weight:600;font-size:12.5px;letter-spacing:.04em;
+   text-transform:uppercase;color:var(--navy)}
+.pill{font-size:12px;font-weight:600}
+
+footer{border-top:1px solid var(--rule);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+
+.grow{display:grid;grid-template-columns:1fr 88px;gap:8px;align-items:center;
+      font-size:12.5px;margin:8px 0 4px;color:var(--iDim)}
+.grow input{padding:5px 7px;font-size:12.5px}
+.gainsum{margin-top:9px;font-size:12px;color:var(--iDim)}
+.gainsum b{color:var(--iSp);font-weight:600;font-variant-numeric:tabular-nums}

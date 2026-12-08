@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damping ratio calculator — Qube-Servo 3</title>
+<meta name="description" content="Damping-ratio calculator for a Quanser Qube-Servo 3 rotary servo under PD control. Enter the proportional and derivative gains you are about to set on the rig and read back the natural frequency, damping ratio, predicted overshoot, the derivative gain for critical damping, and the step response you should expect. Includes the worked figures for every gain pair in the Part 2 experiment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/styles.css">
+</head>
+<body>
+
+<div class="wrap">
+<header class="top">
+  <h1>Damping ratio for the Qube-Servo 3</h1>
+  <p class="sub">Work out what a pair of gains will do before you set them on the rig. Companion to the
+     <em>Principles of Control</em> laboratory sheet; the experiment itself runs in
+     PIDDiscPositionControl.exe on the laboratory machines.</p>
+  <p class="byline">Revised by Juan Felipe Proa&ntilde;o Vasconez &middot; Electronics Engineering Technician &middot; December 2026</p>
+</header>
+</div>
+
+<div class="wrap">
+<section>
+  <p class="lede">Enter the gains you are about to set and read back what the response should look like
+     before you run it. The plant constants come from Table&nbsp;2.2 of the Qube-Servo&nbsp;3 user manual,
+     page&nbsp;10, worked through in Section&nbsp;4.3 of the laboratory sheet.</p>
+  <p class="formula">&zeta; = ( 13.0 + 307 &middot; Kd ) / ( 2 &middot; &radic;( 307 &middot; Kp ) )&nbsp;&nbsp;&nbsp;&nbsp;&omega;n = &radic;( 307 &middot; Kp )</p>
+
+  <div class="calc">
+    <div class="calcrow">
+      <div class="field">
+        <label for="kp">Proportional gain Kp <span class="hint">V/rad</span></label>
+        <input id="kp" type="number" min="0" max="20" step="0.1" value="2">
+        <input id="kpR" type="range" min="0" max="2000" step="5" value="200">
+      </div>
+      <div class="field">
+        <label for="kd">Derivative gain Kd <span class="hint">V/(rad/s)</span></label>
+        <input id="kd" type="number" min="0" max="1" step="0.01" value="0">
+        <input id="kdR" type="range" min="0" max="1000" step="5" value="0">
+      </div>
+    </div>
+    <div class="readout">
+      <div class="ro"><span>&omega;n rad/s</span><b id="oWn">&ndash;</b></div>
+      <div class="ro"><span style="text-transform:none">&zeta; damping ratio</span><b id="oZ">&ndash;</b></div>
+      <div class="ro"><span>Overshoot</span><b id="oOs">&ndash;</b></div>
+      <div class="ro"><span>Kd for &zeta;=1</span><b id="oKdc">&ndash;</b></div>
+      <div class="ro"><span>Peak demand, 60&deg; step</span><b id="oV">&ndash;</b></div>
+    </div>
+    <div id="verdict"></div>
+    <canvas id="calcCanvas" width="1000" height="460"></canvas>
+    <p class="note" style="margin-top:10px">The trace is the closed loop
+       <span style="font-family:var(--mono)">307&middot;Kp / (s&sup2; + (13.0 + 307&middot;Kd)&middot;s + 307&middot;Kp)</span>,
+       stepped from &minus;30&deg; to +30&deg;. The controller takes its derivative from the measured angle
+       rather than from the error, so the loop carries no numerator zero and the overshoot you measure
+       should track the &zeta; prediction closely rather than exceeding it.</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Every gain pair in the experiment</h2>
+  <p class="lede">The damping ratio worked out for each row of the Part&nbsp;2 tables, so you can check your
+     own arithmetic. Predicted overshoot comes from
+     <span style="font-family:var(--mono)">100&middot;e<sup>&minus;&pi;&zeta;/&radic;(1&minus;&zeta;&sup2;)</sup></span>,
+     which only applies while &zeta; is below&nbsp;1.</p>
+  <div class="tblwrap"><table id="gaintable"><thead>
+    <tr><th>Kp</th><th>Kd</th><th>&omega;n rad/s</th><th>&zeta;</th><th>Overshoot</th><th>Response</th></tr>
+  </thead><tbody></tbody></table></div>
+</section>
+
+<footer>
+  Plant constants from Table 2.2, Qube-Servo 3 User Manual, page 10.
+</footer>
+</div>
+
+<script type="module">
+import { initReference } from './app/reference.js';
+initReference();
+</script>
+</body>
+</html>
