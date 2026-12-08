@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app/styles.css">
+<link rel="stylesheet" href="app/styles.css?v=3">
 </head>
 <body>
 
@@ -24,9 +24,9 @@
 
 <div class="wrap">
 <section>
-  <p class="lede">Enter the gains you are about to set and read back what the response should look like
-     before you run it. The plant constants come from Table&nbsp;2.2 of the Qube-Servo&nbsp;3 user manual,
-     page&nbsp;10, worked through in Section&nbsp;4.3 of the laboratory sheet.</p>
+  <p class="lede">Enter the gains you are about to set and read back what the response should look
+     like before you run it. The two relationships used here are the ones in
+     <strong>Section&nbsp;4.3.1</strong> of the laboratory sheet, <em>The design relationships</em>.</p>
   <div class="calc">
     <div class="calcrow">
       <div class="field">
@@ -62,12 +62,12 @@
 </section>
 
 <footer>
-  Plant constants from Table 2.2, Qube-Servo 3 User Manual, page 10.
+  Formulae as given in Section 4.3.1 of the Principles of Control laboratory sheet.
 </footer>
 </div>
 
 <script type="module">
-import { initReference } from './app/reference.js';
+import { initReference } from './app/reference.js?v=3';
 initReference();
 </script>
 </body>

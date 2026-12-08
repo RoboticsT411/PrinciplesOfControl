@@ -23,7 +23,10 @@ serve the folder.
 
 ## The model
 
-From Table 2.2 of the Qube-Servo 3 user manual, page 10:
+The plant equation and the two design relationships are those given in
+Sections 4.3 and 4.3.1 of the laboratory sheet, which is where the page points
+students. The sheet in turn derives them from Table 2.2 of the Qube-Servo 3
+user manual, page 10; that derivation is in the demonstrator copy only.
 
 ```
 theta_ddot = 307 * u - 13.0 * theta_dot
